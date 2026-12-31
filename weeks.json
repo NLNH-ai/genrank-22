@@ -1,0 +1,118 @@
+[
+  {
+    "date": "2026-12-06",
+    "rows": [
+      {
+        "seoul": 1,
+        "daegu": 5
+      },
+      {
+        "seoul": 1,
+        "daegu": 4
+      },
+      {
+        "seoul": 1,
+        "daegu": 4
+      },
+      {
+        "seoul": 1,
+        "daegu": 4
+      },
+      {
+        "seoul": 1,
+        "daegu": null
+      },
+      {
+        "seoul": 1,
+        "daegu": 4
+      }
+    ]
+  },
+  {
+    "date": "2026-12-13",
+    "rows": [
+      {
+        "seoul": 1,
+        "daegu": 3
+      },
+      {
+        "seoul": 1,
+        "daegu": 4
+      },
+      {
+        "seoul": 1,
+        "daegu": null
+      },
+      {
+        "seoul": 1,
+        "daegu": 4
+      },
+      {
+        "seoul": 1,
+        "daegu": 4
+      },
+      {
+        "seoul": 1,
+        "daegu": 4
+      }
+    ]
+  },
+  {
+    "date": "2026-12-20",
+    "rows": [
+      {
+        "seoul": 2,
+        "daegu": 5
+      },
+      {
+        "seoul": 1,
+        "daegu": 4
+      },
+      {
+        "seoul": 1,
+        "daegu": 5
+      },
+      {
+        "seoul": 1,
+        "daegu": null
+      },
+      {
+        "seoul": 1,
+        "daegu": 2
+      },
+      {
+        "seoul": 1,
+        "daegu": 4
+      }
+    ]
+  },
+  {
+    "date": "2026-12-27",
+    "rows": [
+      {
+        "seoul": 1,
+        "daegu": 3
+      },
+      {
+        "seoul": 1,
+        "daegu": 4
+      },
+      {
+        "seoul": 1,
+        "daegu": null
+      },
+      {
+        "seoul": 1,
+        "daegu": 4
+      },
+      {
+        "seoul": 1,
+        "daegu": 4
+      },
+      {
+        "seoul": 1,
+        "daegu": 5
+      }
+    ]
+  }
+]

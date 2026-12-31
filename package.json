@@ -1,0 +1,21 @@
+{
+  "name": "genrank-22",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "refresh": "node --env-file-if-exists=.env.local refresh.mjs",
+    "build": "node build.mjs",
+    "test": "node --test --experimental-test-coverage --test-coverage-include=logic.mjs logic.test.mjs",
+    "start": "node serve.mjs",
+    "test:ui": "node ui.mjs"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "devDependencies": {
+    "@fontsource-variable/noto-sans-kr": "^6.0.2",
+    "@fontsource/anton": "^6.0.2",
+    "esbuild": "^0.28.2",
+    "playwright": "^1.66.1"
+  }
+}
