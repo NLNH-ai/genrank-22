@@ -1,0 +1,179 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>22초 늦었습니다 · 로컬 편집실</title>
+<link rel="stylesheet" href="node_modules/@fontsource-variable/noto-sans-kr/index.css">
+<link rel="stylesheet" href="node_modules/@fontsource/anton/400.css">
+<canvas width="1080" height="1920"></canvas>
+<script>
+const c=document.querySelector('canvas'),g=c.getContext('2d',{alpha:false})
+const ink='#102243',blue='#0a52d6',sky='#a3d8ff',lime='#e5ff39',orange='#ff562e',paper='#f5f7fa',white='#fff'
+const img={}
+let pts,dy
+window.setup=async function(shots,points,y){
+ pts=points;dy=y
+ await Promise.all(Object.entries(shots).map(async ([id,url])=>{
+  const i=new Image();i.src=url;await i.decode();img[id]=i
+ }))
+ await document.fonts.load('150px Anton','0123456789:SEOUL')
+ await document.fonts.load('900 60px "Noto Sans KR Variable"',document.querySelector('script').textContent)
+ await document.fonts.ready
+}
+const unit=x=>Math.min(1,Math.max(0,x)),ease=x=>1-(1-unit(x))**4
+function box(x,y,w,h,col,r=0){
+ g.fillStyle=col;g.beginPath();g.roundRect(x,y,w,h,r);g.fill()
+}
+function type(s,x,y,size,color=white,w=938,cond=false,center=false){
+ g.save();g.translate(x,y)
+ g.fillStyle=color;g.textAlign=center?'center':'left';g.font=cond?'400 '+size+'px Anton':'900 '+size+'px "Noto Sans KR Variable"'
+ g.letterSpacing=cond?'0px':(-size*.05)+'px'
+ if(cond)g.transform(1,0,-.085,1,0,0)
+ g.fillText(s,0,0,w);g.restore()
+}
+function check(x,y,l,n,col=ink){
+ for(let i=0;i<n;i++)box(x+l*i,y+l*(i%2),l,l,col)
+}
+function tag(s,x,y,w,col=lime){
+ box(x,y,w,71,col,8);type(s,x+w/2,y+50,38,ink,w-32,false,true)
+}
+function badge(t,dark=true){
+ const fg=dark?white:ink
+ check(72,102,22,6,dark?lime:ink);type('42.195 KM',222,148,52,fg,270,true)
+ type('출처 GenRank.com',682,142,36,fg,325)
+ box(70,1787,940,9,dark?'#344967':'#75b5ea',4)
+ box(70,1787,Math.max(1,940*t/38),9,dark?lime:ink,4)
+}
+function poster(s){
+ box(0,0,1080,1920,sky)
+ g.drawImage(img.art,1095-1100*s,1616-641*s,1216*s,641*s)
+}
+function phone(name,top,height,y,scale,tap=-1){
+ const x=540-scale*195,h=height*scale
+ box(x-9,y-9,390*scale+18,h+18,'#435b83',48)
+ g.save();g.beginPath();g.roundRect(x,y,390*scale,h,40);g.clip()
+ g.drawImage(img[name],0,top*3,1170,height*3,x,y,390*scale,h)
+ if(tap>=0&&tap<.68){
+   const [a,b]=pts[name]
+   g.globalAlpha=1-unit(tap/.68);g.strokeStyle=orange;g.lineWidth=11;g.beginPath();g.arc(x+a*scale,y+(b-top)*scale,26+66*ease(tap/.68),0,7);g.stroke()
+ }
+ g.restore()
+}
+function heading(a,b,t){
+ type(a,68,283+50*(1-ease(t*3.3)),73,white)
+ type(b,68,397+50*(1-ease(t*3)),97,lime)
+}
+function sub(s){type(s,540,1701,44,white,940,false,true)}
+function split(label,y,time,color,progress){
+ box(68+100*(1-ease(progress)),y,944,320,color,30)
+ type(label,114,y+85,49,ink)
+ type(time,108,y+255,136,ink,831)
+}
+function finish(t){
+ poster(1.01+.011*t)
+ box(0,1613,1080,307,ink)
+ type('출처 GenRank.com    #젠랭크  #GenRank',540,1723,40,white,920,false,true)
+}
+window.render=t=>{
+ if(t===-1){
+  c.width=1200;c.height=630
+  box(0,0,1200,630,sky)
+  g.drawImage(img.art,344,158,896,472)
+  tag('출처 GenRank.com',48,54,372)
+  type('05:00:22',40,301,167,ink,494,true)
+  type('22초 늦었습니다',48,407,72,ink,480)
+  return c.toDataURL('image/png').split(',')[1]
+ }
+ if(c.width!==1080){c.width=1080;c.height=1920}
+ box(0,0,1080,1920,ink)
+ if(t<3){
+  finish(t)
+  check(74,104,26,7);type('SEOUL   /   5H',687,161,58,ink,295,true)
+  type('05:00:'+String(20+Math.floor(t)),54,490,259,ink,950,true)
+  box(0,550,1080,184,ink)
+  type(t<2?'서울 제한시간을 넘긴 지':'22초 늦었습니다',540,680,109,lime,934,false,true)
+  if(t<2)type((20+Math.floor(t))+'초',540,848,88,ink,500,false,true)
+  else tag('풀코스 모의 기록',72,780,363)
+ }else if(t<6.4){
+  badge(t)
+  type('세상에,',70,380,108)
+  type('물이 문제였나?',70,542,127,lime)
+  const a=t-3
+  g.save();g.translate(540,1060+20*Math.sin(4*a));g.rotate(.18*Math.sin(a*2))
+  g.beginPath();g.moveTo(-234,-280);g.lineTo(234,-280);g.lineTo(166,305);g.lineTo(-166,305);g.closePath();g.fillStyle=white;g.fill()
+  g.save();g.clip()
+  g.beginPath();g.moveTo(-250,0);g.bezierCurveTo(-60,108*Math.sin(5*a),20,-130*Math.sin(5*a),264,0);g.lineTo(264,325);g.lineTo(-250,325);g.fillStyle=sky;g.fill();g.restore()
+  box(-261,-306,522,53,lime,25);type('+ 1:00',0,185,139,ink,318,true,true);g.restore()
+  for(let i=0;i<5;i++) {const u=(a*.79+i*.2)%1;box(730+150*u,797-500*u*(1-u),28*(1-u),42*(1-u),sky,14)}
+  type('급수대에서 딱 1분 더 쉬었다.',540,1591,59,white,926,false,true)
+ }else if(t<12){
+  badge(t)
+  const before=t<9
+  heading('1km에 7분씩 달리고',before?'총 4분 멈추면':'총 5분 멈추면',t-6.4)
+  phone(before?'start':'late',0,660,464,1.735, before?t-8.65:-1)
+  sub(before?'서울 제한시간까지 38초 남았다.':'앗, 서울은 22초 초과!')
+ }else if(t<15){
+  badge(t)
+  heading('같은 기록, 다른 결승선','5시간 00분 22초',t-12)
+  split('서울마라톤   /   제한 5시간',560,'22초 초과','#ff9875',(t-12)*3)
+  if(t>=13)split('대구마라톤   /   제한 6시간',925,'59분 38초 여유',lime,(t-13)*3)
+  if(t>=14)type('잠깐, 대구?',540,1502,114,sky,902,false,true)
+  sub('2027 대회 요강 기준 · 참가 자격 별도')
+ }else if(t<18){
+  badge(t)
+  type('대구는 왜',62,495,139)
+  type('못 봤지?',61,670,155,lime)
+  for(let j=0;j<4;j++){
+   const y=831+j*169,x=73+1050*(1-ease((t-15-.18*j)*2))
+   box(x,y,928,142,j===3?lime:'#2a4167',20)
+   type('0'+(j+1),x+30,y+105,77,j===3?ink:sky,150,true)
+   if(j===3)type('첫 세 개만 읽고 닫았다.',x+162,y+95,54,ink,730)
+   else box(x+163,y+58,[615,477,562][j],24,'#839ebe',12)
+  }
+  sub('AI에게 물어본 건 ‘유명한 대회’였다.')
+ }else if(t<21.75){
+  box(0,0,1080,1920,sky);badge(t,false)
+  type('GenRank.com',60,402,154,ink,950,true)
+  type('매주 AI 여섯 곳에',67,572,93,ink)
+  type('같은 질문을 던진다.',67,692,92,ink)
+  box(65,781,950,215,ink,30)
+  type('“국내 마라톤 대회 중에',108,871,59)
+  type('유명한 거 뭐 있어?”',108,950,59,lime)
+  for(let i=0;i<24;i++){
+   const p=ease((t-18.25-i*.04)*3)
+   box(68+159*(i%6),1070+110*Math.floor(i/6),144,94*p,i===12?white:blue,13)
+   if(p>.75)type(i===12?'기타':'서울',139+159*(i%6),1135+110*Math.floor(i/6),46,i===12?ink:white,120,false,true)
+  }
+  type('4주간 24개 답변 중 23개가 서울을 먼저 추천',540,1647,48,ink,951,false,true)
+ }else if(t<28){
+  badge(t)
+  const three=t<24.1,four=!three&&t<26.6
+  heading('서울이 첫 번째인 답변 23개',three?'셋까지 읽으면':four?'하나 더 읽으면':'끝까지 읽으면',t-21.75)
+  phone(three?'three':four?'four':'all',dy-4,724,462,1.605,three?t-23.7:four?t-26.2:-1)
+  sub(three?'대구가 보이는 답변은 3개.':four?'네 번째에서 13개가 더 나왔다!':'다 읽으면 19개. 네 개에는 없었다.')
+ }else if(t<32){
+  badge(t)
+  heading('첫 세 개만 읽고 놓친 대구','23개 답변 중',t-28)
+  type('16',121,1050,646,lime,660,true)
+  type('개',680,1040,240)
+  for(let i=0;i<23;i++){
+   const p=ease((t-28-0.044*i)*3)
+   box(70+79*(i%12),1140+116*Math.floor(i/12),65,98*p,i<3?sky:i<19?lime:'#425373',7)
+  }
+  type('3위 이내 3개   +   4~5위 16개',70,1490,60,white,930)
+  sub('대구를 언급하지 않은 답변은 4개')
+ }else if(t<35){
+  finish(t-32)
+  type('물은 마실래요.',64,375,132,ink)
+  type('한 줄 더 읽죠.',64,558,134,ink)
+  tag('대구에서 59분 38초 여유',72,660,515)
+ }else{
+  badge(t)
+  type('22초',54,712,390,lime)
+  type('늦었습니다',61,935,186,white)
+  check(76,1049,40,23,lime)
+  type('내 페이스로 다시 달려 보세요.',65,1313,62,white,933)
+  type('nlnh-ai.github.io/genrank-22/',69,1455,73,sky,910,true)
+  sub('#젠랭크   #GenRank')
+ }
+ return c.toDataURL('image/jpeg',.95).split(',')[1]
+}
+</script>

@@ -34,6 +34,7 @@ dialog{width:min(92%,470px);border:none;border-radius:20px;padding:24px;color:va
 .data{margin-top:19px;padding:18px 15px;border-radius:16px;font-size:14px}.data h2{font-size:22px}.question{font-size:14px;line-height:1.6}#depth button{padding:0 3px;font-size:13px}#stat{font-size:21px}.data select{font-size:12px}.weekrow{gap:4px}.data table{font-size:12px}
 }
 #jump{width:100%;font-size:15px;background:#e5ecf7;margin:0 0 12px;padding:10px 12px;line-height:1.45}
+.source{flex-wrap:wrap;gap:8px}.source a{display:inline-flex;align-items:center;min-height:38px}
 #jump.accent{background:var(--lemon)}
 .match{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:16px;border-bottom:1px solid #41516d;padding:10px 0 17px;color:#c6ddfc}.match strong{color:white;white-space:nowrap;font-size:19px}
 .data{margin-top:20px}

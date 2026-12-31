@@ -1,6 +1,14 @@
 <!doctype html>
 <html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>22초 늦었습니다 · 나의 마라톤 제한시간</title>
+<meta name="description" content="1km당 7분. 급수대에서 1분 더 쉬면 서울과 대구의 결승선은 얼마나 달라질까요? 내 페이스로 두 대회의 제한시간과 AI 추천 순서를 비교해 보세요.">
+<link rel="canonical" href="https://nlnh-ai.github.io/genrank-22/">
+<meta property="og:title" content="22초 늦었습니다 · 나의 마라톤 제한시간">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nlnh-ai.github.io/genrank-22/">
+<meta property="og:image" content="https://nlnh-ai.github.io/genrank-22/cover.png">
+<meta property="og:description" content="서울에서는 22초 초과. 대구에서는 59분 38초 여유. 내게 맞는 대회는 AI 추천 몇 번째에 있을까요?">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#a3d8ff"><style>/*style*/</style>
 <body>
 <header><div class="wrap nav"><h1><i aria-hidden="true">22</i>22초 늦었습니다</h1><button id="log"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 9a8 8 0 1 1 2 6M2 3v6h6m2-4v6l4 2"/></svg>내 기록 <b id="logN">0</b></button></div></header>
@@ -8,8 +16,8 @@
 <section class="sky">
 <div class="art" aria-hidden="true"><!--art--></div>
 <div class="dial"><p>풀코스 42.195 km 예상 기록</p>
-<div class="clock" id="clock"></div>
-<h2 id="story" aria-live="polite"></h2>
+<div class="clock" id="clock">04:59:22</div>
+<h2 id="story" aria-live="polite">서울 기준 38초 여유</h2>
 <button id="drink"><svg width="21" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h14l-2 18H7ZM6 10q3-2 6 0t6 0"/></svg><span>급수대에서 1분 더</span><strong>＋</strong></button></div>
 </section>
 <section class="controls">
@@ -21,10 +29,10 @@
 <section><div class="row"><h3>서울마라톤</h3><a href="https://seoul-marathon.com/95" target="_blank" rel="noopener">5시간 기준 ↗</a></div><strong id="seoul"></strong><div class="lane"><i></i></div></section>
 <section><div class="row"><h3>대구마라톤</h3><a href="https://daegumarathon.daegu.go.kr/kor/index.do?menu_id=00001809" target="_blank" rel="noopener">6시간 기준 ↗</a></div><strong id="daegu"></strong><div class="lane"><i></i></div></section>
 </div>
-<button id="jump"></button>
+<button id="jump">AI 추천을 세 개만 읽으면 어떤 대회를 놓칠까요? ↓</button>
 <p class="note">2027 풀코스 제한시간만 비교해요. 서울은 별도 공인기록 제출이 필요해요. 참가 자격과 구간 통제는 각 대회 요강을 확인하세요.</p>
 <section class="data" id="data">
-<div class="row"><a href="https://www.genrank.com/ko-kr/q/sports-best-general-5" target="_blank" rel="noopener">GenRank.com ↗</a><select id="week" aria-label="분석 주차"></select></div>
+<div class="row source"><a href="https://www.genrank.com/ko-kr/q/sports-best-general-5" target="_blank" rel="noopener">출처 GenRank.com ↗</a><select id="week" aria-label="분석 주차"></select></div>
 <h2>AI 추천, 몇 번째까지 읽나요?</h2>
 <p class="question">“국내 마라톤 대회 중에 유명한 거 뭐 있어?”</p>
 <p id="context"></p><div id="depth" role="group" aria-label="추천을 읽는 범위"></div>
@@ -34,7 +42,7 @@
 <table><thead><tr><th>주 시작</th><th>답변</th><th>서울 1위</th><th>대구 3위 내</th><th>대구 등장</th></tr></thead><tbody id="report"></tbody></table>
 <p>GenRank.com API에서 매주 같은 질문에 대한 정상 답변 6개의 추천 순서를 읽었어요. 한 칸은 답변 하나이며 칸의 순서는 모델 순위가 아니에요. 서울마라톤이 첫 추천인 답변에서만 대구마라톤 순서를 셉니다. JTBC 서울마라톤은 다른 대회로 구분해요.</p>
 <p>유명세를 묻는 질문이라 AI의 정확도나 완주 확률을 뜻하지 않아요. 실제 독자의 행동은 측정하지 않았어요. 시간은 일정한 페이스로 42.195km를 달린 후 정지 시간을 더해 계산해요. 판정 후 초 단위로 반올림해요.</p></details></section>
-<footer><span>22초 늦었습니다</span><button id="bib">배번호 이미지 저장 ↓</button></footer>
+<footer><a href="https://nlnh-ai.github.io/genrank-22/film.html">시연 영상 보기 ▶</a><button id="bib">배번호 이미지 저장 ↓</button></footer>
 </main>
 <dialog id="history"><div class="row"><h2>내 기록</h2><button id="close" aria-label="닫기">×</button></div><p>이 브라우저에만 최근 30개까지 저장해요.</p><div id="historyList"></div></dialog>
 <div role="status" id="toast"></div>

@@ -1,5 +1,9 @@
 # 22초 늦었습니다
 
+[내 페이스로 달려 보기](https://nlnh-ai.github.io/genrank-22/) · [38초 단편 보기](https://nlnh-ai.github.io/genrank-22/film.html) · [영상 파일](https://nlnh-ai.github.io/genrank-22/demo.mp4)
+
+![서울마라톤 제한시간을 22초 초과한 가상의 주자](cover.png)
+
 풀코스 주자가 급수대에 1분 더 머물렀다. 그때 AI가 네 번째로 추천한 대회의 의미가 달라진다.
 
 **바로 체험**　압축을 푼 뒤 [index.html](index.html)을 브라우저로 엽니다. 빌드에 포함된 4주 집계와 글꼴, 벡터 그림을 사용해 오프라인에서도 작동합니다. 외부 근거 링크에는 인터넷이 필요합니다.
@@ -47,4 +51,12 @@ npm start
 
 [로컬 미리보기](http://127.0.0.1:4722) · UI 테스트는 Playwright Chromium 또는 설치된 Chrome을 사용합니다. API 갱신은 별도입니다. 로컬 .env.local 파일에 GENRANK_API_KEY를 설정하고 npm run refresh 후 npm run build를 실행합니다. 한 번의 정상 갱신에 조회 5회가 필요합니다. 실패하면 기존 weeks.json을 유지합니다. 단일 HTML에는 API 키, 모델 식별자, 원문을 포함하지 않습니다.
 
-그림은 직접 작성한 SVG입니다. Noto Sans KR과 Anton의 OFL 라이선스를 빌드 산출물에 포함했습니다. 기존 짝꿍문구와 독립된 프로젝트입니다.
+## 단편 제작 노트
+
+**#젠랭크 #GenRank**　데이터 출처 [GenRank.com](https://www.genrank.com/ko-kr/q/sports-best-general-5)
+
+0초의 초시계에서 3초의 물컵으로 거슬러 올라간 뒤 6초부터 실제 앱을 조작합니다. 18초부터 같은 질문에 대한 네 주의 응답을 보여주고 24초에 네 번째 추천까지 읽습니다. 첫 세 개에서 놓친 16건 중 네 번째에서 13건, 다섯 번째에서 3건이 나타납니다. 마지막에는 물을 마시고 한 줄 더 읽기로 합니다.
+
+OpenAI Codex를 이용해 기획과 문구, API 처리, 앱·SVG 제작, 화면 검증, 영상 편집 코드를 작성했습니다. 주자와 물컵은 벡터 및 Canvas 그림입니다. 인물과 기록은 가상의 예시이며 실사 촬영은 없습니다. Playwright로 모바일 화면을 조작해 캡처했고 Canvas로 자막과 그래픽을 합성했습니다. 배경음과 초시계·환호 효과는 OpenAI Sound로 생성했습니다. Noto Sans KR과 Anton의 OFL 라이선스를 빌드 산출물에 포함했습니다.
+
+영상은 이 커밋의 2026년 12월 자료를 기준으로 합니다. Node.js 의존성을 설치하고 FFmpeg를 PATH에 준비한 뒤 `node film.mjs --preview`로 컷을 확인하세요. `node film.mjs`는 원본 WAV가 없으면 동봉된 MP4의 오디오로 재편집하여 `evidence/master.mp4`를 생성합니다. 집계가 영상과 달라지면 제작을 중단합니다.

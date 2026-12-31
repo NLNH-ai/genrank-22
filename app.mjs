@@ -45,7 +45,8 @@ function analysis(){
   const group=weeks.filter(v=>!$('week').value||v.date===$('week').value)
   const {pace,pause}=now()
   const c=count(group,depth), r=race(pace,pause)
-  set('context',c.n+'개 답변 중 서울마라톤을 첫 번째로 추천한 '+c.first+'개를 비교했어요.')
+  const range=group.length===1?group[0].date+' 주':group[0].date+' ~ '+monthDay(group.at(-1).date)+' 주'
+  set('context',range+' · '+c.n+'개 답변 중 서울마라톤을 첫 번째로 추천한 '+c.first+'개를 비교했어요.')
   for(const b of $('depth').children)b.setAttribute('aria-pressed',String(Number(b.value)===depth))
   set('stat','대구가 보이는 답변 '+c.seen+' / '+c.first)
   const diff=r.seoul<0&&r.daegu>=0
@@ -56,7 +57,8 @@ function analysis(){
   set('jump',diff?'대구는 시간 안에 들어요. AI 추천 몇 번째에 있을까요? ↓':'AI 추천을 세 개만 읽으면 어떤 대회를 놓칠까요? ↓')
   const reason=diff?'지금 기록이라면 대구에서 '+gapText(r.daegu)+'가 있어요.':r.seoul>=0?'지금 기록은 두 대회 모두 제한시간 안에 들어요.':'지금 기록은 두 대회 모두 제한시간을 넘어요.'
   const extra=count(group,3).hidden
-  const explanation=c.hidden?'끝까지 읽으면 대구를 '+c.hidden+'개 답변에서 더 찾을 수 있어요.':extra?'처음 세 개에서 놓쳤던 대구 추천 '+extra+'건이 모두 보여요.':'대구 추천이 모두 보여요.'
+  const next=count(group,4).seen-c.seen
+  const explanation=depth===3&&next>0?'네 번째까지 읽으면 대구가 '+next+'개 답변에서 더 보여요.':c.hidden?'끝까지 읽으면 대구를 '+c.hidden+'개 답변에서 더 찾을 수 있어요.':extra?'처음 세 개에서 놓쳤던 대구 추천 '+extra+'건이 모두 보여요.':'대구 추천이 모두 보여요.'
   set('discovery',reason+' '+explanation+' '+c.absent+'개에는 대구가 없어요.')
   set('reveal',depth===Infinity?'처음 세 개만 보기':'끝까지 펼쳐 보기 ↓')
   $('matrix').innerHTML=group.map(v=>'<div class="weekrow"><b>'+monthDay(v.date)+'</b>'+v.rows.map((row,i)=>{
@@ -135,7 +137,7 @@ $('bib').onclick=async()=>{
   line('대구 6시간     '+gapText(r.daegu),790,58)
   for(let i=0;i<50;i++)rect(40+i*20,850+(i%2)*20,20,20,ink)
   line('첫 세 개만 읽으면 대구 추천 '+a.hidden+'건을 놓쳐요',966,44,lime)
-  line('GenRank.com  ·  '+week+' 주까지 4주  ·  서울 첫 추천 '+a.first+'건 기준',1030,27,'white')
+  line('출처 GenRank.com  ·  '+week+' 주까지 4주  ·  서울 첫 추천 '+a.first+'건 기준',1030,27,'white')
   const link=document.createElement('a')
   link.download='22seconds-'+clock(r.time).replaceAll(':','')+'.png';link.href=c.toDataURL();link.click()
 }
